@@ -16,9 +16,6 @@ import java.time.Instant;
 import java.util.HexFormat;
 import java.util.List;
 
-/**
- * Mirrors server/controllers/auth.controller.js.
- */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -32,15 +29,10 @@ public class AuthService {
     private final AppUrlProperties appUrlProperties;
 
     public void register(RegisterRequest request) {
-        // existingUser check (any role) - matches Node's first findOne({ email })
+
         if (userRepository.existsByEmail(request.email())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Email already registered");
         }
-
-        // Node also explicitly re-checks findOne({ email, role: "admin" }) and returns 403
-        // with a different message; since the email is already known-unique from the check
-        // above, that second branch is unreachable in the original code too. We keep the
-        // same publicly-blocked behavior: nobody can self-register as admin.
         String role = (request.role() == null || request.role().isBlank()) ? "student" : request.role();
         if ("admin".equalsIgnoreCase(role)) {
             throw new ApiException(HttpStatus.FORBIDDEN, "Registration for admin accounts is not allowed.");

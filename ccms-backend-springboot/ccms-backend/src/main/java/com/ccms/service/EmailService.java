@@ -11,15 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Replaces the @sendgrid/mail (auth.controller.js) and nodemailer (complaint.controller.js)
- * usage from the Node backend with a single Spring Mail based sender.
- *
- * Configure spring.mail.* (or MAIL_HOST/EMAIL_USER/EMAIL_PASS env vars) to point at your
- * SMTP provider. Failures are logged and swallowed, matching the original try/catch-and-log
- * behavior around each sgMail.send(...) call so a broken mail provider never blocks the
- * underlying complaint/auth operation.
- */
 @Service
 @RequiredArgsConstructor
 @Slf4j

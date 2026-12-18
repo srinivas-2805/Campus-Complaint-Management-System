@@ -9,11 +9,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/**
- * Replaces server/seeder/adminSeeder.js. Unlike the original standalone script
- * (run manually with `node seeder/adminSeeder.js` then exit), this runs automatically
- * once on every application startup and is idempotent: existing admin emails are skipped.
- */
+
 @Component
 @RequiredArgsConstructor
 @Slf4j

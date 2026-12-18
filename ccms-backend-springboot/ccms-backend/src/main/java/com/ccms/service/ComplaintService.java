@@ -17,11 +17,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Mirrors server/controllers/complaint.controller.js (the active, uncommented code at the
- * bottom of that file). Role checks are kept identical to the original, including the
- * pre-existing quirk noted below.
- */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -81,11 +76,6 @@ public class ComplaintService {
 
         return toDto(saved, requester);
     }
-
-    // GET /api/complaints -> getAllComplaints in Node: only "admin" or "staff" roles pass.
-    // NOTE: this app's role enum is student/faculty/admin - "staff" never actually exists,
-    // so (as in the original) this endpoint is effectively admin-only today. Kept as-is
-    // for parity; widen to include "faculty" if that was the intended behavior.
     private static final Set<String> ALL_COMPLAINTS_ROLES = Set.of("admin", "staff");
 
     public List<ComplaintResponseDto> getAllComplaints(User requester) {

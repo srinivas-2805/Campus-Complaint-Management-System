@@ -12,9 +12,6 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 
-/**
- * Mirrors server/models/Complaint.js.
- */
 @Data
 @Builder
 @NoArgsConstructor

@@ -12,11 +12,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 
-/**
- * Mirrors server/models/User.js.
- * role is kept as a plain, lower-case string ("student" | "faculty" | "admin")
- * to stay byte-compatible with the existing Mongo documents and the React frontend.
- */
 @Data
 @Builder
 @NoArgsConstructor
