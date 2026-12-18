@@ -11,9 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-/**
- * Mirrors server/routes/facultyRoutes.js.
- */
 @RestController
 @RequestMapping("/api/faculty")
 public class FacultyController {

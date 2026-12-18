@@ -7,11 +7,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
-
-/**
- * Mirrors server/routes/studentRoutes.js + controllers/student.controller.js.
- * These were stub endpoints with no auth middleware in the original app.
- */
 @RestController
 @RequestMapping("/api/student")
 public class StudentController {

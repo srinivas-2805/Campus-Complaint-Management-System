@@ -13,10 +13,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
-
-/**
- * Mirrors server/routes/authRoutes.js.
- */
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
@@ -46,8 +42,7 @@ public class AuthController {
 
     @GetMapping("/faculty")
     public ResponseEntity<List<UserSummaryDto>> getAllFaculty(@AuthenticationPrincipal UserPrincipal principal) {
-        // Original Node code re-checks req.user.role === "admin" inside the controller
-        // even though the route itself has no role restriction; preserved here too.
+
         if (!"admin".equals(principal.getRole())) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
