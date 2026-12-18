@@ -69,7 +69,6 @@ export default function Home() {
               className="bg-[#240038] rounded-2xl p-6 shadow-xl hover:scale-105 hover:shadow-pink-500/50 transition duration-300 border border-pink-400/10 backdrop-blur-md"
             >
               <div className="text-4xl mb-4 text-pink-500  drop-shadow-lg">  
-                {/* animate-bounce  is removed */}
                 {item.icon}
               </div>
               <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
