@@ -13,10 +13,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
-/**
- * Mirrors the jsonwebtoken usage in auth.controller.js:
- *   jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "7d" })
- */
 @Service
 public class JwtService {
 
@@ -24,9 +20,7 @@ public class JwtService {
     private final long expirationMs;
 
     public JwtService(JwtProperties jwtProperties) {
-        // The Node secret is an arbitrary UTF-8 string (HMAC-SHA256 accepts any byte length there).
-        // jjwt's HS256 requires >= 256-bit keys, so we derive a stable 256-bit key via SHA-256
-        // of the configured secret. This keeps configuration compatible with the old .env value.
+
         this.key = deriveKey(jwtProperties.secret());
         this.expirationMs = jwtProperties.expirationMs();
     }

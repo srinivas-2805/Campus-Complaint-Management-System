@@ -20,13 +20,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Map;
-
-/**
- * Mirrors middleware/authMiddleware.js `protect`:
- * - reads "Authorization: Bearer <token>"
- * - verifies it and loads the user
- * - rejects with 401 JSON body if missing/invalid, exactly like the Express middleware
- */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
@@ -43,9 +36,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
 
         if (header == null || !header.startsWith("Bearer ")) {
-            // No token on this request; let it continue so public routes still work.
-            // Protected endpoints are guarded by the SecurityFilterChain authorization rules,
-            // which will produce a 401 via the AuthenticationEntryPoint.
             filterChain.doFilter(request, response);
             return;
         }
