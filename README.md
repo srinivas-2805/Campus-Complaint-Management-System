@@ -177,7 +177,7 @@ Never commit passwords, secret keys, database credentials, or private environmen
 B.Tech Computer Science and Engineering | RGUKT Basar
 
 - GitHub: https://github.com/srinivas-2805
-- Portfolio: https://zapfolio.in/srinivas_28_04-ob
+- Portfolio: https://srinivasarao-two.vercel.app
 
 ---
 
