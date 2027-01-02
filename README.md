@@ -11,13 +11,12 @@ A centralized platform that enables students to raise complaints, track their pr
   <a href="https://campus-complaint-management-system-mauve.vercel.app/">
     <img src="https://img.shields.io/badge/Live_Demo-Visit_Application-2563EB?style=for-the-badge" />
   </a>
-  <a href="https://github.com/srinivas-2805/Campus-Complaint-Management-System">
+  <a href="https://github.com/vsk2004/Campus-Complaint-Management-System">
     <img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" />
   </a>
 </p>
 
 </div>
-
 ---
 
 ## 📌 About the Project
